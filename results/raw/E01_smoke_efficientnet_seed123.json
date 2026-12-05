@@ -1,0 +1,60 @@
+{
+  "experiment_id": "E01_smoke_efficientnet_seed123",
+  "seed": 123,
+  "dataset": "celeba_spoof",
+  "split_strategy": "subject_disjoint",
+  "model": "efficientnet_b0",
+  "training_mode": "clean",
+  "degradation_name": "none",
+  "degradation_parameters": {},
+  "threshold": 0.5,
+  "accuracy": 0.79,
+  "precision": 0.8043478260869565,
+  "recall": 0.961038961038961,
+  "f1": 0.8757396449704142,
+  "roc_auc": 0.663466967814794,
+  "pr_auc": 0.8525247996214012,
+  "apcer": 0.03896103896103896,
+  "bpcer": 0.782608695652174,
+  "acer": 0.41078486730660646,
+  "runtime_seconds": 16.85,
+  "parameter_count": 4008829,
+  "model_size_mb": 15.4531,
+  "environment": {
+    "python_version": "3.14.6",
+    "torch_version": "2.13.0+cu126",
+    "torchvision_version": "0.28.0+cu126",
+    "numpy_version": "2.5.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cuda_available": true,
+    "git_commit": "90821bf3dd6325effcd7b3806f79cc6dc95c6cdf"
+  },
+  "train_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.66370961359569,
+      "val_loss": 0.5549631810188294
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5322363770008087,
+      "val_loss": 0.5513697147369385
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.46695342779159543,
+      "val_loss": 0.6047396451234818
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.49195436920438496,
+      "val_loss": 0.3729169651865959
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.47902397155761717,
+      "val_loss": 0.6287922495603562
+    }
+  ]
+}

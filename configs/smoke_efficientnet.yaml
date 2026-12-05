@@ -1,0 +1,44 @@
+# configs/smoke_efficientnet.yaml — cấu hình train thử nhanh để hiểu pipeline.
+# Mục đích: chạy end-to-end trên một lượng nhỏ ảnh (500 ảnh) trong 1 epoch.
+# KHÔNG dùng config này để báo cáo kết quả: epochs=1, dữ liệu nhỏ, metric chỉ để kiểm tra code.
+#
+# Chuẩn bị data:
+#   python -m scripts.download_dataset --max 500
+#
+# Chạy:
+#   python -m experiments.train_baseline --config configs/smoke_efficientnet.yaml
+
+experiment_id: E01_smoke_efficientnet_seed123
+seed: 123
+
+dataset:
+  name: celeba_spoof
+  root: data/raw/celeba_spoof
+
+split:
+  strategy: subject_disjoint
+  seed: 123
+  require_existing: false   # smoke test: cho phép tạo split mới từ 500 ảnh
+
+model:
+  name: efficientnet_b0
+  image_size: 224
+  pretrained: false
+  dropout_rate: 0.2
+
+training:
+  epochs: 5
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  num_workers: 0
+
+loss:
+  name: bce_with_logits
+  use_pos_weight: false
+
+evaluation:
+  threshold: 0.5
+
+device:
+  name: auto

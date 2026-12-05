@@ -1,0 +1,28 @@
+# Môi trường ảo
+env/
+venv/
+.venv/
+.env
+
+# Dữ liệu tải về (dataset rất nặng — KHÔNG push)
+data/
+
+# Checkpoint + predictions từng ảnh (nặng, sinh lại được khi train/eval)
+results/checkpoints/
+results/raw/*_predictions.csv
+results/raw/*.log
+
+# Cache / build
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+
+# File khóa tạm của Microsoft Office
+~$*

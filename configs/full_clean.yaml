@@ -1,0 +1,44 @@
+# configs/full_clean.yaml — cấu hình E01 giai đoạn CHÍNH (CelebA-Spoof ~200k).
+# Dataset tải bởi scripts/download_celeba_full.py, dùng split định sẵn của mirror
+# (image-level, không có subject ID thật) trong data/splits/celeba_spoof_full_seed123_subject_disjoint.json.
+seed: 123
+
+dataset:
+  name: celeba_spoof_full
+  root: data/raw/celeba_spoof_full
+
+split:
+  strategy: subject_disjoint
+  # Split seed TÁCH khỏi training seed: mọi training seed DÙNG CHUNG split này
+  # (file celeba_spoof_full_seed123_subject_disjoint.json — train 203,215 /
+  # val 20,773 / test 20,042). KHÔNG đổi khi chạy multi-seed (training seed
+  # truyền qua --seed). Xem README.
+  # Lưu ý: mirror không có subject ID thật, nên split này thực chất là
+  # image-level (held-out images), không phải unseen-identity.
+  seed: 123
+  # BẮT BUỘC file split phải tồn tại: thiếu -> DỪNG (không tự tạo split mới,
+  # tránh test set khác nhau giữa các máy). Kiểm tra: python -m scripts.check_data
+  require_existing: true
+
+model:
+  name: efficientnet_b0
+  image_size: 224
+  pretrained: false
+  dropout_rate: 0.2
+
+training:
+  epochs: 20
+  batch_size: 64
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  num_workers: 0
+
+loss:
+  name: bce_with_logits
+  use_pos_weight: false
+
+evaluation:
+  threshold: 0.5
+
+device:
+  name: auto

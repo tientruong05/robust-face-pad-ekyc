@@ -1,0 +1,40 @@
+# configs/clean.yaml — cấu hình thí nghiệm huấn luyện clean baseline (E01).
+# Pipeline: dataset -> split -> EfficientNet-B0 -> huấn luyện -> đánh giá trên dữ liệu sạch.
+seed: 123
+
+dataset:
+  name: celeba_spoof
+  root: data/raw/celeba_spoof_full
+
+split:
+  strategy: subject_disjoint
+  # Split seed TÁCH khỏi training seed: mọi training seed DÙNG CHUNG split này
+  # (image-level split; xem README). KHÔNG đổi khi
+  # chạy multi-seed (training seed truyền qua --seed).
+  seed: 123
+  # BẮT BUỘC file split phải tồn tại: thiếu -> DỪNG (không tự tạo split mới).
+  require_existing: true
+
+model:
+  name: efficientnet_b0
+  image_size: 224
+  pretrained: false
+  dropout_rate: 0.2
+
+training:
+  epochs: 20
+  batch_size: 64
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  # num_workers: 0 = tải dữ liệu ngay trong tiến trình chính (an toàn trên Windows).
+  num_workers: 0
+
+loss:
+  name: bce_with_logits
+  use_pos_weight: false
+
+evaluation:
+  threshold: 0.5
+
+device:
+  name: auto
